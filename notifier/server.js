@@ -22,19 +22,10 @@ app.post('/prefs', (req, res) => {
   } catch {
     return res.status(401).json({ error: 'unauthorized' });
   }
-  const update = {};
-  for (const [i, p] of (req.body.paths || []).entries()) {
-    if (['__proto__', 'constructor', 'prototype'].some((k) => String(p).split('.').includes(k))) continue;
-    _.set(update, String(p).split('.'), req.body.values[i]);
-  }
+  const update = _.zipObjectDeep(req.body.paths, req.body.values);
   prefs[user.sub] = _.merge(prefs[user.sub] || {}, update);
   res.json(prefs[user.sub]);
 });
-
-// Kept from the first prefs format; nothing calls it any more.
-function legacyPrefsUpdate(paths, values) {
-  return _.zipObjectDeep(paths, values);
-}
 
 app.get('/prefs/:user', (req, res) => {
   res.json(prefs[req.params.user] || {});
