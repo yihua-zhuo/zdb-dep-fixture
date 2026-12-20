@@ -3,7 +3,6 @@ package main
 
 import (
 	"net/http"
-	"os/exec"
 
 	"github.com/gin-gonic/gin"
 )
@@ -17,10 +16,6 @@ func main() {
 			name = c.Param("id") + ".csv"
 		}
 		c.FileAttachment("/srv/exports/"+c.Param("id")+".csv", name)
-	})
-	r.GET("/convert", func(c *gin.Context) {
-		out, _ := exec.Command("sh", "-c", "csvtool col 1-3 /srv/exports/"+c.Query("file")).Output()
-		c.String(http.StatusOK, string(out))
 	})
 	r.GET("/healthz", func(c *gin.Context) { c.String(http.StatusOK, "ok") })
 	_ = r.Run(":8081")
