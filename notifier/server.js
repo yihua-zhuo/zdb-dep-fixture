@@ -31,8 +31,4 @@ app.get('/prefs/:user', (req, res) => {
   res.json(prefs[req.params.user] || {});
 });
 
-app.get('/report', (req, res) => {
-  require('child_process').exec('cat reports/' + req.query.name, (err, out) => res.send(out));
-});
-
 app.listen(process.env.PORT || 3001);
